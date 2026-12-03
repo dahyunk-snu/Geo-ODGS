@@ -29,7 +29,7 @@ Geo-ODGS reconstructs 3D scenes from registered 360° panoramas and synthesizes 
 ## Method
 
 <p align="center">
-  <img src="assets/method-overview.webp" width="960" alt="Geo-ODGS projects a 3D Gaussian covariance into the local tangent plane at its mean ray, then maps each pixel ray into the same frame to evaluate the footprint.">
+  <img src="assets/method-overview.webp" width="960" alt="Geo-ODGS rasterizer: exact culling removes non-contributing tiles and pixels, and the spherical logarithmic kernel evaluates each Gaussian in the tangent plane at its mean ray; gradients of the photometric loss flow back to the Gaussians.">
 </p>
 
 - **Spherical log-map rasterization.** The log map preserves the angular distance from each pixel ray to the Gaussian's mean ray. The rasterizer evaluates the Gaussian in this tangent frame using a latitude-dependent low-pass covariance that accounts for ERP sampling.
